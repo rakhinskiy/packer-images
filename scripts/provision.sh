@@ -48,6 +48,7 @@ source ~/.zprofile
 /opt/homebrew/bin/brew update
 /opt/homebrew/bin/brew install git git-lfs zsh
 /opt/homebrew/bin/brew install xcodesorg/made/xcodes
+/opt/homebrew/bin/brew tap ${join(" ", install.brew.taps)}
 /opt/homebrew/bin/brew install --formula ${join(" ", install.brew.packages)}
 /opt/homebrew/bin/brew install --cask ${join(" ", install.brew.casks)}
 
@@ -85,6 +86,11 @@ sudo /Users/${account.username}/vulkansdk-macOS-${install.vulkan-sdk}.app/Conten
 
 rm -rf /Users/${account.username}/vulkansdk-macos-${install.vulkan-sdk}.zip
 rm -rf /Users/${account.username}/vulkansdk-macOS-${install.vulkan-sdk}.app
+
+echo 'export PATH="/opt/vulkan-sdk/macOS/bin:$PATH"' >> ~/.zprofile
+
+# Install xcpretty
+sudo gem install ${join(" ", install.gems)}
 
 # Install Guest Agent
 /opt/homebrew/bin/brew install cirruslabs/cli/tart-guest-agent

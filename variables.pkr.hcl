@@ -19,9 +19,11 @@ variable "image" {
 variable "install" {
   type = object({
     brew = object({
+      taps     = list(string)
       casks    = list(string)
       packages = list(string)
     })
+    gems = list(string)
     swift = string
     xcode = list(object({
       version = string
@@ -35,9 +37,11 @@ variable "install" {
   })
   default = {
     brew = {
+      taps = []
       casks = []
       packages = []
     }
+    gems = []
     swift: "6.1.2"
     xcode = []
     xcode-platforms = []

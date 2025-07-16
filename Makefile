@@ -21,7 +21,6 @@ download:
 		@${HOMEBREW_PREFIX}/bin/jq -c ".install.xcode[]" "variables.json" | ${HOMEBREW_PREFIX}/bin/jq -r .version | xargs -I {} bash -c "test -f $$(pwd)/runtime/Xcode-{}*.xip || /opt/homebrew/bin/xcodes download '{}' --directory $$(pwd)/runtime/"
 		@rename 's/Xcode-(\d+).(\d+).(\d+)\+(.*).xip$$/Xcode-$$1.$$2.$$3.xip/' ./runtime/*
 		@${HOMEBREW_PREFIX}/bin/jq -r -c '.install."vulkan-sdk"' "variables.json" | xargs -I {} bash -c "test -f $$(pwd)/runtime/vulkansdk-macos-{}.zip || curl -L --output ./runtime/vulkansdk-macos-{}.zip https://sdk.lunarg.com/sdk/download/{}/mac/vulkansdk-macos-{}.zip"
-		@${HOMEBREW_PREFIX}/bin/jq -r -c '.install."swiftly"' "variables.json" | xargs -I {} bash -c "test -f $$(pwd)/runtime/swiftly-{}.pkg || curl -L --output ./runtime/swiftly-{}.pkg https://download.swift.org/swiftly/darwin/swiftly-{}.pkg"
 build:
 		@${HOMEBREW_PREFIX}/bin/packer build --var-file variables.json .
 
