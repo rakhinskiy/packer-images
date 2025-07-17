@@ -87,10 +87,12 @@ sudo /Users/${account.username}/vulkansdk-macOS-${install.vulkan-sdk}.app/Conten
 rm -rf /Users/${account.username}/vulkansdk-macos-${install.vulkan-sdk}.zip
 rm -rf /Users/${account.username}/vulkansdk-macOS-${install.vulkan-sdk}.app
 
-echo 'export PATH="/opt/vulkan-sdk/macOS/bin:$PATH"' >> ~/.zprofile
-
 # Install xcpretty
 sudo gem install ${join(" ", install.gems)}
+
+# Fix env
+echo '' >> ~/.zprofile
+echo 'export PATH="/opt/vulkan-sdk/macOS/bin:/usr/local/bin:$PATH"' >> ~/.zprofile
 
 # Install Guest Agent
 /opt/homebrew/bin/brew install cirruslabs/cli/tart-guest-agent
