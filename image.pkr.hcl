@@ -13,6 +13,10 @@ source "tart-cli" "tart" {
 
   create_grace_time = "30s"
   recovery_partition = "keep"
+
+  run_extra_args = [
+    "--no-audio"
+  ]
 }
 
 build {

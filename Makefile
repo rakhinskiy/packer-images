@@ -10,7 +10,7 @@ HOMEBREW_NO_INSTALL_CLEANUP=1
 init:
 		test -f ${HOMEBREW_PREFIX}/bin/tart   || ${HOMEBREW_PREFIX}/bin/brew install cirruslabs/cli/tart
 		test -f ${HOMEBREW_PREFIX}/bin/packer || ${HOMEBREW_PREFIX}/bin/brew install hashicorp/tap/packer
-		test -f ${HOMEBREW_PREFIX}/bin/xcodes || ${HOMEBREW_PREFIX}/bin/brew install xcodesorg/made/xcodes
+		test -f ${HOMEBREW_PREFIX}/bin/xcodes || ${HOMEBREW_PREFIX}/bin/brew install xcodes
 		test -f ${HOMEBREW_PREFIX}/bin/aria2c || ${HOMEBREW_PREFIX}/bin/brew install aria2
 		test -f ${HOMEBREW_PREFIX}/bin/jq     || ${HOMEBREW_PREFIX}/bin/brew install jq
 		test -f ${HOMEBREW_PREFIX}/bin/rename || ${HOMEBREW_PREFIX}/bin/brew install rename
